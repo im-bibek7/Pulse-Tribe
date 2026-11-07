@@ -1,0 +1,55 @@
+Pulse-Tribe-Frontend/src/landingPages/loginPage.css
+  s_26f4aa6647701a::t_9889746880b949 1,4-6,8-65
+  s_26f4aa6647701a::t_4fa81893a894aa 2-3,7
+  s_26f4aa6647701a::t_5004ecb7cae515 66
+Pulse-Tribe-Frontend/src/main.jsx
+  h_978e7c36fb68d9 4
+  s_26f4aa6647701a::t_2121837278e891 5-7,11
+Pulse-Tribe-Frontend/src/mainPages/homePage.css
+  s_26f4aa6647701a::t_325c091409b729 1-232
+Pulse-Tribe-Frontend/src/index.css
+  s_26f4aa6647701a::t_1a3585102d6cbc 2-4,6-7,9-13,15-16,19-20,22,29-32,36-37,39,63,68-76
+  s_26f4aa6647701a::t_748d03b088968e 5,8,43,45,48,53-54,61,81-82,88-95
+Pulse-Tribe-Frontend/vite.config.js
+  s_26f4aa6647701a::t_425596afb52849 1-2,6-14,16-18
+  h_978e7c36fb68d9 15
+Pulse-Tribe-Frontend/src/landingPages/loginPage.jsx
+  s_26f4aa6647701a::t_9889746880b949 1,8,13-37,65
+  s_26f4aa6647701a::t_5033cc33631dbd 40
+  s_26f4aa6647701a::t_0a43da6c55d686 2-5,44-50,52-61
+  h_978e7c36fb68d9 9-11,39,41-42,51,62-64
+  s_26f4aa6647701a::t_7a85dc500577af 43
+  s_26f4aa6647701a::t_3e8130bcb43b4b 6-7
+  h_978e7c36fb68d9 12,38
+Pulse-Tribe-Frontend/src/mainPages/homePage.jsx
+  s_26f4aa6647701a::t_8ee6cb6e2bcebe 1-20,23-31,33-41,43-51,53-65,67-87,103-105
+  s_26f4aa6647701a::t_83da6b15afda26 90-94,96-102
+  h_978e7c36fb68d9 21-22,32,42,52,66,88-89,95,106-107
+Pulse-Tribe-Frontend/package-lock.json
+  h_978e7c36fb68d9 11,668-722,730-755,766-824,843-878,894-1003,1265-1300,1418-1426
+Pulse-Tribe-Frontend/package.json
+  h_978e7c36fb68d9 13
+Pulse-Tribe-Frontend/src/App.jsx
+  h_978e7c36fb68d9 8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "f7855320a9c3ed703d0baaee1fcce838ba1d7232",
+  "prompts": {},
+  "humans": {
+    "h_978e7c36fb68d9": {
+      "author": "Bibek Modak <bibek.modak@coupa.com>"
+    }
+  },
+  "sessions": {
+    "s_26f4aa6647701a": {
+      "agent_id": {
+        "tool": "github-copilot",
+        "id": "283edabc-e7ad-4520-9212-401fd3b90914",
+        "model": "copilot/gpt-5.6-luna"
+      },
+      "human_author": "Bibek Modak <bibek.modak@coupa.com>"
+    }
+  }
+}
