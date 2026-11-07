@@ -1,0 +1,19 @@
+Pulse-Tribe-Backend/README.md
+  s_d505cb73398746::t_93b30df91124da 1-64
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "6de81312d78c49045ab694c389779f2eed9d6f7a",
+  "prompts": {},
+  "sessions": {
+    "s_d505cb73398746": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "d74b424c-8902-4e28-99a8-fbca85761be8",
+        "model": "unknown"
+      },
+      "human_author": "Bibek Modak <bibek.modak@coupa.com>"
+    }
+  }
+}
