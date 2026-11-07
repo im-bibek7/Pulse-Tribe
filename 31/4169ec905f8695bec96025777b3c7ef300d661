@@ -1,0 +1,34 @@
+Pulse-Tribe-Backend/.github/workflows/ci.yml
+  h_978e7c36fb68d9 56-58,60-63,65-69,73,83,86,89
+Pulse-Tribe-Backend/Dockerfile
+  h_978e7c36fb68d9 5-6,19,35
+Pulse-Tribe-Backend/Gemfile
+  h_978e7c36fb68d9 5-6,10,35-37
+Pulse-Tribe-Backend/Gemfile.lock
+  h_978e7c36fb68d9 162-163,357
+Pulse-Tribe-Backend/README.md
+  h_978e7c36fb68d9 1,3-4,6,8,10,12,14,16,18,20,22,24
+Pulse-Tribe-Backend/app/controllers/application_controller.rb
+  h_978e7c36fb68d9 1
+Pulse-Tribe-Backend/config/application.rb
+  h_978e7c36fb68d9 9,26-30
+Pulse-Tribe-Backend/config/credentials.yml.enc
+  h_978e7c36fb68d9 1
+Pulse-Tribe-Backend/config/database.yml
+  h_978e7c36fb68d9 1,3-10,13-14,16-18,22,29,31-56,58,60-62,64-65,68-69,72-73
+Pulse-Tribe-Backend/config/deploy.yml
+  h_978e7c36fb68d9 2,5,55,72
+Pulse-Tribe-Backend/config/initializers/cors.rb
+  h_978e7c36fb68d9 3-4,6-16
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "314169ec905f8695bec96025777b3c7ef300d661",
+  "prompts": {},
+  "humans": {
+    "h_978e7c36fb68d9": {
+      "author": "Bibek Modak <bibek.modak@coupa.com>"
+    }
+  }
+}
