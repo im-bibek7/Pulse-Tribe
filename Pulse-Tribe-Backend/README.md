@@ -1,64 +1,24 @@
-# Pulse-Tribe
+# README
 
-Pulse-Tribe is a **social media app built with Ruby on Rails**.
+This README would normally document whatever steps are necessary to get the
+application up and running.
 
-It is designed for creating a community space where users can:
+Things you may want to cover:
 
-1. Create an account and sign in
-2. Share posts and updates
-3. Interact through likes, comments, and follows
-4. Discover activity across the platform feed
+* Ruby version
 
-## Key Features
+* System dependencies
 
-- JWT authentication
-- Session management
-- Redux-powered state management
+* Configuration
 
-## Tech Stack
+* Database creation
 
-- Ruby on Rails (API/backend)
-- React (frontend)
-- MySQL (database)
+* Database initialization
 
-## Getting Started
+* How to run the test suite
 
-### Prerequisites
+* Services (job queues, cache servers, search engines, etc.)
 
-- Ruby (matching the project `.ruby-version` if present)
-- Bundler
-- MySQL
+* Deployment instructions
 
-### Setup
-
-```bash
-bundle install
-bin/rails db:create db:migrate db:seed
-```
-
-### Run the app
-
-```bash
-bin/rails server
-```
-
-Then open: `http://localhost:3000`
-
-## Running Tests
-
-```bash
-bin/rails test
-```
-
-## Core Rails Commands
-
-```bash
-bin/rails console
-bin/rails routes
-bin/rails db:migrate
-```
-
-## Notes
-
-- Keep secrets out of source control (use Rails credentials or environment variables).
-- Update this README as features evolve (authentication, profiles, messaging, notifications, media uploads, etc.).
+* ...
