@@ -89,7 +89,7 @@ function HomePage() {
       <br />
       <center>
         <button
-          className="secondary-button"
+          className="primary-button"
           type="button"
           onClick={() => {
             if (window.confirm('Are you sure you want to log out?')) {
