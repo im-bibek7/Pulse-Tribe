@@ -18,13 +18,16 @@ const suggestedTribes = [
   { name: 'Indie Music Club', members: '928 members', topic: 'Music' },
 ];
 
+const userName = localStorage.getItem('name');
+const userEmail = localStorage.getItem('email');
+
 function HomePage() {
   return (
     <main className="home-page">
       <header className="home-header">
         <div>
           <p className="eyebrow">Your community space</p>
-          <h1>Good morning, friend</h1>
+          <h1>Good morning, {userName}</h1>
           <p className="home-intro">Here is what is happening across your tribes today.</p>
         </div>
         <button className="primary-button" type="button">Create a tribe</button>
@@ -93,6 +96,7 @@ function HomePage() {
           type="button"
           onClick={() => {
             if (window.confirm('Are you sure you want to log out?')) {
+              localStorage.removeItem('loggedIn');
               window.location.href = '/login';
             }
           }}

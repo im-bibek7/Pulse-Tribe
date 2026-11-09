@@ -3,38 +3,46 @@ import axios from 'axios';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import { useState } from 'react';
 
-const mock_login = true;
+
 
 function LoginPage() {
   const [showToast, setShowToast] = useState(false);
+  const [toastMessage, setToastMessage] = useState('');
 
-  function showLoginSuccess() {
+function showLoginSuccess() {
+    setToastMessage('Login successful. Welcome back!');
     setShowToast(true);
+    localStorage.setItem('loggedIn', 'true');
     window.setTimeout(() => {
       window.location.href = '/home';
-    }, 1200);
+    }, 1000);
+  }
+
+function showLoginFail(error) {
+  setToastMessage(error.response?.data?.message || 'Login failed. Please check your credentials.');
+    setShowToast(true);
+    console.log(error);
   }
 
   async function handleSubmit(event) {
     event.preventDefault();
     const form = event.currentTarget;
-    const username = form.elements.username.value;
+    const email = form.elements.email.value;
     const password = form.elements.password.value;
 
-    if (mock_login) {
-      console.log('Test login successful for:', username);
-      showLoginSuccess();
-      return;
-    }
 
     try {
-      const response = await axios.post('/v1/user/login', { username, password });
+      const response = await axios.post('/v1/user/login', { email, password });
 
       if (response.status === 200) {
+        console.log('Login success',response.data);
+         localStorage.setItem('name', response.data.name);
+         localStorage.setItem('email', response.data.email);
         showLoginSuccess();
       }
     } catch (error) {
       console.error('Login failed:', error);
+      showLoginFail(error);
     }
   }
 
@@ -44,13 +52,13 @@ function LoginPage() {
         <h1>Welcome to Pulse Tribe</h1>
         <center><p>Sign in to continue</p></center>
 
-        <label htmlFor="username">Username</label>
+        <label htmlFor="email">Email</label>
         <input
-          type="text"
-          id="username"
-          name="username"
-          placeholder="Enter your username"
-          autoComplete="username"
+          type="email"
+          id="email"
+          name="email"
+          placeholder="Enter your email"
+          autoComplete="email"
           required
         />
 
@@ -64,8 +72,9 @@ function LoginPage() {
           required
         />
 
-        <button type="submit">Log in</button>
+        <button type="submit">Log in</button>        
       </form>
+      <button type="button" className="btn btn-warning" onClick={() => { window.location.href = '/register'; }}>New user? Register here</button>
 
       <div className="toast-container position-fixed top-0 end-0 p-3">
         <div
@@ -83,7 +92,7 @@ function LoginPage() {
               onClick={() => setShowToast(false)}
             />
           </div>
-          <div className="toast-body">Login successful. Welcome back!</div>
+          <div className="toast-body">{toastMessage}</div>
         </div>
       </div>
     </main>

@@ -32,6 +32,13 @@
   color: #66807c;
 }
 
+.login-card .form-error {
+  margin: 0;
+  color: #b42318;
+  font-size: 14px;
+  font-weight: 600;
+}
+
 .login-card label {
   color: #284f4a;
   font-weight: 600;

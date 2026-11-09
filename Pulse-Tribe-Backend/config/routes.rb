@@ -7,4 +7,6 @@ Rails.application.routes.draw do
 
   # Defines the root path route ("/")
   # root "posts#index"
+  post "/v1/user/register" , to: "user#create"
+  post "/v1/user/login" , to: "user#get"
 end
