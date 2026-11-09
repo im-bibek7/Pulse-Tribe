@@ -1,0 +1,73 @@
+Pulse-Tribe-Frontend/src/landingPages/registrationPage.jsx
+  s_26f4aa6647701a::t_d23248e2dcc47c 27-33,35
+  s_26f4aa6647701a::t_3795492bd31089 1-2,6,8,18,21,23-25,44-96,98-99
+  s_26f4aa6647701a::t_7bbb05fa28a6fe 19
+  h_978e7c36fb68d9 3-5,7,9-17,20,22,26,34,36-43,97,100-102
+Pulse-Tribe-Frontend/src/mainPages/homePage.jsx
+  s_26f4aa6647701a::t_679264e1292b16 99
+  h_978e7c36fb68d9 21-23,30
+Pulse-Tribe-Frontend/src/landingPages/loginPage.css
+  s_26f4aa6647701a::t_37472972502753 35-41
+Pulse-Tribe-Frontend/src/landingPages/loginPage.jsx
+  s_26f4aa6647701a::t_3795492bd31089 77
+  s_26f4aa6647701a::t_24110223fb8fe1 10,13,22,95
+  h_978e7c36fb68d9 6,12,15,18-21,23-24,30,35,38-40,45,55,57-61
+  h_978e7c36fb68d9 75
+Pulse-Tribe-Frontend/src/main.jsx
+  s_26f4aa6647701a::t_32393edbd305ef 8-14,16-19,27-28,32-33,38-40
+  s_26f4aa6647701a::t_3ce2535d471ae4 6,22-23,25-26,34-37
+  h_978e7c36fb68d9 15,24,29-31,41-46
+  s_26f4aa6647701a::t_679264e1292b16 21
+  s_26f4aa6647701a::t_2d35e55ec17ce2 20
+Pulse-Tribe-Backend/Gemfile
+  h_978e7c36fb68d9 51-52
+Pulse-Tribe-Backend/Gemfile.lock
+  h_978e7c36fb68d9 80,352
+Pulse-Tribe-Backend/app/controllers/concerns/helpers.rb
+  h_978e7c36fb68d9 1-3
+Pulse-Tribe-Backend/app/controllers/user_controller.rb
+  h_978e7c36fb68d9 1-28
+Pulse-Tribe-Backend/app/models/user.rb
+  h_978e7c36fb68d9 1-18
+Pulse-Tribe-Backend/config/environments/development.rb
+  h_978e7c36fb68d9 39
+Pulse-Tribe-Backend/config/puma.rb
+  h_978e7c36fb68d9 32
+Pulse-Tribe-Backend/config/routes.rb
+  h_978e7c36fb68d9 10-11
+Pulse-Tribe-Backend/db/migrate/20261108152203_create_users.rb
+  h_978e7c36fb68d9 1-12
+Pulse-Tribe-Backend/db/migrate/20261108173420_add_column_to_user.rb
+  h_978e7c36fb68d9 1-5
+Pulse-Tribe-Backend/db/migrate/20261108173654_change_default_for_is_deleted_in_users.rb
+  h_978e7c36fb68d9 1-5
+Pulse-Tribe-Backend/db/schema.rb
+  h_978e7c36fb68d9 1-23
+Pulse-Tribe-Backend/test/controllers/user_controller_test.rb
+  h_978e7c36fb68d9 1-7
+Pulse-Tribe-Backend/test/fixtures/users.yml
+  h_978e7c36fb68d9 1-13
+Pulse-Tribe-Backend/test/models/user_test.rb
+  h_978e7c36fb68d9 1-7
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "64a916c165c7f1479234ce69ca7e87da3202d527",
+  "prompts": {},
+  "humans": {
+    "h_978e7c36fb68d9": {
+      "author": "Bibek Modak <bibek.modak@coupa.com>"
+    }
+  },
+  "sessions": {
+    "s_26f4aa6647701a": {
+      "agent_id": {
+        "tool": "github-copilot",
+        "id": "283edabc-e7ad-4520-9212-401fd3b90914",
+        "model": "copilot/gpt-5.6-luna"
+      },
+      "human_author": "Bibek Modak <bibek.modak@coupa.com>"
+    }
+  }
+}
