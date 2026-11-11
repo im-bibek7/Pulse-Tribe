@@ -2,20 +2,21 @@ import './loginPage.css';
 import axios from 'axios';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import { useState } from 'react';
-
+import { useNavigate } from 'react-router-dom';
 
 
 function LoginPage() {
   const [showToast, setShowToast] = useState(false);
   const [toastMessage, setToastMessage] = useState('');
+  const navigate = useNavigate();
 
 function showLoginSuccess() {
     setToastMessage('Login successful. Welcome back!');
     setShowToast(true);
     localStorage.setItem('loggedIn', 'true');
     window.setTimeout(() => {
-      window.location.href = '/home';
-    }, 1000);
+      navigate('/home');
+    }, 500);
   }
 
 function showLoginFail(error) {
@@ -35,7 +36,7 @@ function showLoginFail(error) {
       const response = await axios.post('/v1/user/login', { email, password });
 
       if (response.status === 200) {
-        console.log('Login success',response.data);
+        // console.log('Login success',response.data);
          localStorage.setItem('name', response.data.name);
          localStorage.setItem('email', response.data.email);
         showLoginSuccess();
@@ -74,7 +75,7 @@ function showLoginFail(error) {
 
         <button type="submit">Log in</button>        
       </form>
-      <button type="button" className="btn btn-warning" onClick={() => { window.location.href = '/register'; }}>New user? Register here</button>
+      <button type="button" className="btn btn-warning" onClick={() => navigate('/register')}>New user? Register here</button>
 
       <div className="toast-container position-fixed top-0 end-0 p-3">
         <div

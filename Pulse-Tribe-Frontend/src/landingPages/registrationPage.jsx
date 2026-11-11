@@ -1,16 +1,18 @@
 import { useState } from 'react';
 import './loginPage.css';
 import axios from 'axios';
+import { useNavigate } from 'react-router-dom';
 
 function RegistrationPage() {
 	const [error, setError] = useState('');
 	const [showToast, setShowToast] = useState(false);
+	const navigate = useNavigate();
 
     function showRegistrationSuccess() {
     setShowToast(true);
     localStorage.setItem('loggedIn', 'true');
     window.setTimeout(() => {
-      window.location.href = '/home';
+      navigate('/home');
     }, 1000);
   }
 
@@ -94,7 +96,7 @@ function RegistrationPage() {
 				{error && <p className="form-error" role="alert">{error}</p>}
 				<button type="submit" >Create account</button>
 			</form>
-            <button type="button" className="btn btn-warning" onClick={() => { window.location.href = '/login'; }}>Already have an account? Login</button>
+            <button type="button" className="btn btn-warning" onClick={() => navigate('/login')}>Already have an account? Login</button>
 		</main>
 	);
 }

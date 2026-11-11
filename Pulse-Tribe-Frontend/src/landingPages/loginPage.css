@@ -1,10 +1,11 @@
 .login-page {
-  flex: 1;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  flex: 1 1 auto;
   min-height: 0;
-  min-width: 320px;
   display: grid;
   place-items: center;
-  padding: 2px;
+  padding: 24px;
   box-sizing: border-box;
   background: #eef4f3;
 }

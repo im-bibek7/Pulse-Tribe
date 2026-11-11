@@ -1,4 +1,6 @@
 import './homePage.css';
+import { useNavigate } from 'react-router-dom';
+import { useState } from 'react';
 
 const stats = [
   { label: 'Active tribes', value: '12', detail: '+2 this month' },
@@ -22,6 +24,14 @@ const userName = localStorage.getItem('name');
 const userEmail = localStorage.getItem('email');
 
 function HomePage() {
+  const navigate = useNavigate();
+  const [showLogoutDialog, setShowLogoutDialog] = useState(false);
+
+  function handleLogout() {
+    localStorage.removeItem('loggedIn');
+    navigate('/login');
+  }
+
   return (
     <main className="home-page">
       <header className="home-header">
@@ -30,7 +40,8 @@ function HomePage() {
           <h1>Good morning, {userName}</h1>
           <p className="home-intro">Here is what is happening across your tribes today.</p>
         </div>
-        <button className="primary-button" type="button">Create a tribe</button>
+        <button className="primary-button" type="button" onClick={() => navigate('/post')}>Create a post</button>
+        <button className="primary-button" type="button" onClick={() => navigate('/posts')}>View Posts</button>
       </header>
 
       <section className="stats-grid" aria-label="Community summary">
@@ -50,7 +61,7 @@ function HomePage() {
               <p className="eyebrow">Stay connected</p>
               <h2 id="activity-heading">Recent activity</h2>
             </div>
-            <button className="text-button" type="button">View all</button>
+            <button className="text-button" type="button" onClick={() => navigate('/posts')}>View all</button>
           </div>
 
           <div className="activity-list">
@@ -94,16 +105,38 @@ function HomePage() {
         <button
           className="primary-button"
           type="button"
-          onClick={() => {
-            if (window.confirm('Are you sure you want to log out?')) {
-              localStorage.removeItem('loggedIn');
-              window.location.href = '/login';
-            }
-          }}
+          onClick={() => setShowLogoutDialog(true)}
         >
           Logout
         </button>
       </center>
+
+    {showLogoutDialog && (
+        <div className="logout-dialog-backdrop" role="presentation">
+          <section
+            className="logout-dialog"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="logout-dialog-title"
+          >
+            <div className="logout-dialog-icon" aria-hidden="true">!</div>
+            <h2 id="logout-dialog-title">Log out of Pulse Tribe?</h2>
+            <p>You can sign back in anytime to continue connecting with your tribes.</p>
+            <div className="logout-dialog-actions">
+              <button
+                className="logout-cancel-button"
+                type="button"
+                onClick={() => setShowLogoutDialog(false)}
+              >
+                Cancel
+              </button>
+              <button className="logout-confirm-button" type="button" onClick={handleLogout}>
+                Log out
+              </button>
+            </div>
+          </section>
+        </div>
+      )}
     </main>
   );
 }

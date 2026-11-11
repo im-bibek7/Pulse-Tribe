@@ -10,7 +10,7 @@ class UserController < ApplicationController
           end
     end
 
-    def get
+    def show
         user = User.find_by(email: params[:email])
         if user&.authenticate(params[:password])
 #             session[:user_id] = user.id

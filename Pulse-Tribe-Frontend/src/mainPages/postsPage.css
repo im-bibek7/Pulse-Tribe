@@ -1,0 +1,165 @@
+.posts-page {
+  position: relative;
+  display: grid;
+  min-height: 100svh;
+  place-items: center;
+  padding: clamp(24px, 6vw, 72px) 20px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 15% 15%, rgb(215 235 230 / 70%), transparent 32%),
+    radial-gradient(circle at 90% 85%, rgb(231 243 240 / 80%), transparent 28%),
+    #f7fbfa;
+}
+
+.posts-page::before,
+.posts-page::after {
+  position: absolute;
+  z-index: 0;
+  width: 220px;
+  height: 220px;
+  border: 1px solid rgb(42 126 113 / 12%);
+  border-radius: 50%;
+  content: '';
+}
+
+.posts-page::before {
+  top: -110px;
+  left: -80px;
+}
+
+.posts-page::after {
+  right: -100px;
+  bottom: -120px;
+}
+
+.posts-card {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 620px);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: clamp(28px, 6vw, 48px);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: rgb(255 255 255 / 94%);
+  box-shadow: 0 24px 60px rgb(22 61 56 / 14%);
+}
+
+.posts-heading {
+  margin-bottom: 8px;
+}
+
+.posts-eyebrow {
+  margin-bottom: 10px;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.posts-card h1 {
+  font-size: clamp(30px, 5vw, 40px);
+  line-height: 1.1;
+}
+
+.posts-intro {
+  margin-top: 10px;
+  color: var(--text-muted);
+}
+
+.post-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.post-field label {
+  color: var(--text-heading);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.post-field input,
+.post-field textarea {
+  width: 100%;
+  padding: 13px 15px;
+  border: 1px solid #b9cfcb;
+  border-radius: 9px;
+  background: #ffffff;
+  color: var(--text);
+  font: inherit;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.post-field textarea {
+  min-height: 150px;
+  resize: vertical;
+}
+
+.post-field input::placeholder,
+.post-field textarea::placeholder {
+  color: #8aa19d;
+}
+
+.post-field input:focus,
+.post-field textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px var(--focus-ring);
+}
+
+.posts-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.create-post-button,
+.back-button {
+  padding: 12px 18px;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 700;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.create-post-button {
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.create-post-button:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.back-button {
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+}
+
+.back-button:hover {
+  border-color: #b9cfcb;
+  background: #eef4f3;
+}
+
+@media (max-width: 480px) {
+  .posts-card {
+    padding: 28px 20px;
+  }
+
+  .posts-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .create-post-button,
+  .back-button {
+    width: 100%;
+  }
+}

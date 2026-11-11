@@ -4,6 +4,7 @@ class User < ApplicationRecord
   validates :password, presence: { strict: true }
   after_validation :downcase_email
   after_create :send_welcome_message
+  has_many :posts
 
   private
 

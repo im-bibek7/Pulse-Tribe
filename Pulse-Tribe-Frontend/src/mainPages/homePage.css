@@ -1,10 +1,23 @@
 .home-page {
+  position: relative;
+  isolation: isolate;
   width: min(100%, 1126px);
   min-height: 100svh;
   margin: 0 auto;
   padding: clamp(28px, 5vw, 64px);
-  background: #f7fbfa;
   color: var(--text);
+}
+
+.home-page::before {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 100vw;
+  background: #f7fbfa;
+  content: '';
+  transform: translateX(-50%);
 }
 
 .home-header {
@@ -198,6 +211,85 @@
   font-size: 13px;
 }
 
+.logout-dialog-backdrop {
+  position: fixed;
+  z-index: 10;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgb(22 61 56 / 38%);
+}
+
+.logout-dialog {
+  width: min(100%, 420px);
+  padding: 32px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: 0 24px 60px rgb(22 61 56 / 22%);
+  text-align: center;
+}
+
+.logout-dialog-icon {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  margin: 0 auto 16px;
+  place-items: center;
+  border-radius: 50%;
+  background: #fdf0e8;
+  color: #b54708;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.logout-dialog h2 {
+  font-size: 24px;
+}
+
+.logout-dialog p {
+  margin: 10px 0 24px;
+  color: var(--text-muted);
+}
+
+.logout-dialog-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+.logout-cancel-button,
+.logout-confirm-button {
+  min-width: 110px;
+  padding: 11px 16px;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.logout-cancel-button {
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+}
+
+.logout-cancel-button:hover {
+  background: #eef4f3;
+}
+
+.logout-confirm-button {
+  border: 1px solid #b42318;
+  background: #b42318;
+  color: #ffffff;
+}
+
+.logout-confirm-button:hover {
+  border-color: #8f1d14;
+  background: #8f1d14;
+}
+
 @media (max-width: 720px) {
   .home-header {
     align-items: stretch;
@@ -228,5 +320,20 @@
     grid-column: 2;
     grid-row: 1 / span 2;
     margin: 0;
+  }
+}
+
+@media (max-width: 420px) {
+  .logout-dialog {
+    padding: 26px 20px;
+  }
+
+  .logout-dialog-actions {
+    flex-direction: column-reverse;
+  }
+
+  .logout-cancel-button,
+  .logout-confirm-button {
+    width: 100%;
   }
 }
