@@ -8,16 +8,11 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="f977cf49-a558-41eb-89c6-64dc3d4582f8" name="Changes" comment="added user registration and login functionality with toast notifications">
-      <change beforePath="$PROJECT_DIR$/app/controllers/user_controller.rb" beforeDir="false" afterPath="$PROJECT_DIR$/app/controllers/user_controller.rb" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Gemfile" beforeDir="false" afterPath="$PROJECT_DIR$/Gemfile" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/controllers/application_controller.rb" beforeDir="false" afterPath="$PROJECT_DIR$/app/controllers/application_controller.rb" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/models/user.rb" beforeDir="false" afterPath="$PROJECT_DIR$/app/models/user.rb" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/config/routes.rb" beforeDir="false" afterPath="$PROJECT_DIR$/config/routes.rb" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/db/schema.rb" beforeDir="false" afterPath="$PROJECT_DIR$/db/schema.rb" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../Pulse-Tribe-Frontend/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/../Pulse-Tribe-Frontend/package-lock.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../Pulse-Tribe-Frontend/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/../Pulse-Tribe-Frontend/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../Pulse-Tribe-Frontend/src/landingPages/loginPage.css" beforeDir="false" afterPath="$PROJECT_DIR$/../Pulse-Tribe-Frontend/src/landingPages/loginPage.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../Pulse-Tribe-Frontend/src/landingPages/loginPage.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/../Pulse-Tribe-Frontend/src/landingPages/loginPage.jsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../Pulse-Tribe-Frontend/src/main.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/../Pulse-Tribe-Frontend/src/main.jsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../Pulse-Tribe-Frontend/src/mainPages/homePage.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/../Pulse-Tribe-Frontend/src/mainPages/homePage.jsx" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
