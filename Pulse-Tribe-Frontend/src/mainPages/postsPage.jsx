@@ -4,7 +4,7 @@ import './postsPage.css';
 import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
 
-function PostsPage()
+function PostsPage({ onUnauthenticated })
 {
       const [showToast, setShowToast] = useState(false);
       const [toastMessage, setToastMessage] = useState('');
@@ -28,16 +28,23 @@ function PostsPage()
     const form = event.currentTarget;
     const title = form.elements.title.value;
     const content = form.elements.content.value;
-    const email= localStorage.getItem('email')
-
+    const image = form.elements.fileUpload.files[0];
+    const formData = new FormData();
+    formData.append('title', title);
+    formData.append('content', content);
+    formData.append('image', image);
     try {
-      const response = await axios.post('/v1/posts', { email, title, content});
+      const response = await axios.post('/v1/posts', formData);
 
       if (response.status === 201) {
         // console.log('post success',response.data);
         showpostsSuccess();
       }
     } catch (error) {
+      if (error.response?.status === 401) {
+        onUnauthenticated();
+        return;
+      }
       console.error('posts failed:', error);
       showpostsFail(error);
     }
@@ -71,6 +78,15 @@ return (
             name="content"
             placeholder="Write something worth sharing..."
             rows="7"
+          />
+        </div>
+
+          <div className="post-field">
+          <label htmlFor="fileUpload">Upload File</label>
+            <input
+              type="file"
+            id="fileUpload"
+            name="fileUpload"
             required
           />
         </div>

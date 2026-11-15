@@ -3,18 +3,9 @@ import './loginPage.css';
 import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
 
-function RegistrationPage() {
+function RegistrationPage({ onAuthenticated }) {
 	const [error, setError] = useState('');
-	const [showToast, setShowToast] = useState(false);
 	const navigate = useNavigate();
-
-    function showRegistrationSuccess() {
-    setShowToast(true);
-    localStorage.setItem('loggedIn', 'true');
-    window.setTimeout(() => {
-      navigate('/home');
-    }, 1000);
-  }
 
 	async function handleSubmit(event) {
 		event.preventDefault();
@@ -25,7 +16,7 @@ function RegistrationPage() {
 			setError('Passwords do not match.');
 			return;
 		}
-        try {
+		try {
 			const response = await axios.post('/v1/user/register', {
 				user: {
 					name: name.value,
@@ -34,15 +25,13 @@ function RegistrationPage() {
 				},
 			});
 
-		    if (response.status === 200 || response.status === 201) {
-            localStorage.setItem('name', name.value);
-            localStorage.setItem('email', email.value);
-            showRegistrationSuccess();
-      }
-    } catch (error) {
-      console.error('Login failed:', error);
-      setError('Registration failed');
-    }
+			if (!response.data.user) throw new Error('Registration response did not include a user');
+			onAuthenticated(response.data.user);
+			navigate('/home', { replace: true });
+		} catch (error) {
+			console.error('Registration failed:', error.response?.status || error.message);
+			setError(error.response?.data?.errors?.join(', ') || 'Registration failed. Please try again.');
+		}
 	}
 
 	return (

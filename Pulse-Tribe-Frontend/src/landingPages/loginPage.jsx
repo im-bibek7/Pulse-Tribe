@@ -2,27 +2,17 @@ import './loginPage.css';
 import axios from 'axios';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 
 
-function LoginPage() {
+function LoginPage({ onAuthenticated }) {
   const [showToast, setShowToast] = useState(false);
   const [toastMessage, setToastMessage] = useState('');
   const navigate = useNavigate();
 
-function showLoginSuccess() {
-    setToastMessage('Login successful. Welcome back!');
-    setShowToast(true);
-    localStorage.setItem('loggedIn', 'true');
-    window.setTimeout(() => {
-      navigate('/home');
-    }, 500);
-  }
-
 function showLoginFail(error) {
-  setToastMessage(error.response?.data?.message || 'Login failed. Please check your credentials.');
+  setToastMessage(error.response?.data?.error || 'Login failed. Please check your credentials.');
     setShowToast(true);
-    console.log(error);
   }
 
   async function handleSubmit(event) {
@@ -33,16 +23,12 @@ function showLoginFail(error) {
 
 
     try {
-      const response = await axios.post('/v1/user/login', { email, password });
-
-      if (response.status === 200) {
-        // console.log('Login success',response.data);
-         localStorage.setItem('name', response.data.name);
-         localStorage.setItem('email', response.data.email);
-        showLoginSuccess();
-      }
+      const response = await axios.post('/session', { email, password });
+      if (!response.data.user) throw new Error('Login response did not include a user');
+      onAuthenticated(response.data.user);
+      navigate('/home', { replace: true });
     } catch (error) {
-      console.error('Login failed:', error);
+      console.error('Login failed:', error.response?.status || error.message);
       showLoginFail(error);
     }
   }
@@ -72,7 +58,7 @@ function showLoginFail(error) {
           autoComplete="current-password"
           required
         />
-
+        <Link to="/passwords/new">Forgot password?</Link>
         <button type="submit">Log in</button>        
       </form>
       <button type="button" className="btn btn-warning" onClick={() => navigate('/register')}>New user? Register here</button>

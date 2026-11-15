@@ -9,6 +9,7 @@ export default defineConfig({
     strictPort: true,
     proxy: {
       '/v1': 'http://localhost:4000',
+      '/session': 'http://localhost:4000',
     },
     watch: {
       usePolling: true,

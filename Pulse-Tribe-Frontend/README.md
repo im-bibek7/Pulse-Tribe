@@ -1,5 +1,15 @@
 # React + Vite
 
+## Session authentication
+
+Run the Rails API on port 4000 alongside the Vite development server. Vite proxies
+`/session` and `/v1` to Rails. The frontend checks `GET /session` on load, signs in
+with `POST /session`, and signs out with `DELETE /session`. Rails stores the
+session in the database and sends a signed, HttpOnly cookie; the frontend does
+not use browser storage to decide whether someone is authenticated. In
+production, serve these API paths behind the same origin as the frontend so
+the session cookie is included in requests.
+
 This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
 
 Currently, two official plugins are available:

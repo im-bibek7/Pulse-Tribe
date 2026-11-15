@@ -8,11 +8,43 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="f977cf49-a558-41eb-89c6-64dc3d4582f8" name="Changes" comment="added user registration and login functionality with toast notifications">
+      <change afterPath="$PROJECT_DIR$/app/channels/application_cable/connection.rb" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/controllers/concerns/authentication.rb" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/controllers/passwords_controller.rb" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/controllers/sessions_controller.rb" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/mailers/passwords_mailer.rb" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/models/current.rb" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/models/session.rb" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/views/passwords_mailer/reset.html.erb" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/views/passwords_mailer/reset.text.erb" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/db/migrate/20261112074244_create_sessions.rb" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/test/controllers/passwords_controller_test.rb" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/test/controllers/sessions_controller_test.rb" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/test/mailers/previews/passwords_mailer_preview.rb" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/test/test_helpers/session_test_helper.rb" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Gemfile" beforeDir="false" afterPath="$PROJECT_DIR$/Gemfile" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/controllers/application_controller.rb" beforeDir="false" afterPath="$PROJECT_DIR$/app/controllers/application_controller.rb" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/controllers/posts_controller.rb" beforeDir="false" afterPath="$PROJECT_DIR$/app/controllers/posts_controller.rb" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/controllers/user_controller.rb" beforeDir="false" afterPath="$PROJECT_DIR$/app/controllers/user_controller.rb" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/models/user.rb" beforeDir="false" afterPath="$PROJECT_DIR$/app/models/user.rb" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/config/application.rb" beforeDir="false" afterPath="$PROJECT_DIR$/config/application.rb" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/config/routes.rb" beforeDir="false" afterPath="$PROJECT_DIR$/config/routes.rb" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/db/migrate/20261108152203_create_users.rb" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/db/schema.rb" beforeDir="false" afterPath="$PROJECT_DIR$/db/schema.rb" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/test/controllers/posts_controller_test.rb" beforeDir="false" afterPath="$PROJECT_DIR$/test/controllers/posts_controller_test.rb" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/test/controllers/user_controller_test.rb" beforeDir="false" afterPath="$PROJECT_DIR$/test/controllers/user_controller_test.rb" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/test/fixtures/users.yml" beforeDir="false" afterPath="$PROJECT_DIR$/test/fixtures/users.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/test/models/user_test.rb" beforeDir="false" afterPath="$PROJECT_DIR$/test/models/user_test.rb" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/test/test_helper.rb" beforeDir="false" afterPath="$PROJECT_DIR$/test/test_helper.rb" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Pulse-Tribe-Frontend/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/../Pulse-Tribe-Frontend/README.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Pulse-Tribe-Frontend/src/landingPages/loginPage.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/../Pulse-Tribe-Frontend/src/landingPages/loginPage.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Pulse-Tribe-Frontend/src/landingPages/registrationPage.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/../Pulse-Tribe-Frontend/src/landingPages/registrationPage.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Pulse-Tribe-Frontend/src/main.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/../Pulse-Tribe-Frontend/src/main.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Pulse-Tribe-Frontend/src/mainPages/homePage.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/../Pulse-Tribe-Frontend/src/mainPages/homePage.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Pulse-Tribe-Frontend/src/mainPages/postsPage.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/../Pulse-Tribe-Frontend/src/mainPages/postsPage.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Pulse-Tribe-Frontend/src/mainPages/viewPosts.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/../Pulse-Tribe-Frontend/src/mainPages/viewPosts.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Pulse-Tribe-Frontend/vite.config.js" beforeDir="false" afterPath="$PROJECT_DIR$/../Pulse-Tribe-Frontend/vite.config.js" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
