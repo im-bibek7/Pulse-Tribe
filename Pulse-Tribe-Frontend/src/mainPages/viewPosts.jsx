@@ -1,7 +1,7 @@
 import axios from 'axios';
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import './viewPosts.css';
+import '../css/viewPosts.css';
 
 function getPostList(data) {
   if (Array.isArray(data)) return data;

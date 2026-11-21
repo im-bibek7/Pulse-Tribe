@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import './loginPage.css';
+import '../css/loginPage.css';
 
 function ForgotPasswordPage() {
   const [message, setMessage] = useState('');

@@ -1,8 +1,14 @@
 class CommentsController < ApplicationController
 
   def index
-    post = Post.find(params[:post_id])
-    render json: post.comments.as_json(include: { user: { only: %i[id name] } }), status: :ok
+    # post = Post.find(params[:post_id])
+
+    comments = Comment.where(post_id: params[:post_id]).select(:id,:content,:user_id).includes(:user)
+
+    render json: comments.as_json(
+      include: { user: { only: %i[id name] } },
+      except: [:id,:user_id]
+    ), status: :ok
   end
 
   def show
@@ -29,6 +35,6 @@ class CommentsController < ApplicationController
   private
 
   def build_params
-    (params.key?(:comment) ? params.require(:comment) : params).permit(:content,:user_id,:post_id)
+    (params.key?(:comment) ? params.require(:comment) : params).permit(:content,:post_id)
   end
 end

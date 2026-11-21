@@ -1,7 +1,7 @@
 import axios from 'axios';
 import { useState } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
-import './authenticatedLayout.css';
+import '../css/authenticatedLayout.css';
 
 function AuthenticatedLayout({ user, onLoggedOut, children }) {
   const navigate = useNavigate();

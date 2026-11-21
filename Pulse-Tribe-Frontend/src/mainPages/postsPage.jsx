@@ -1,6 +1,6 @@
 import 'bootstrap/dist/css/bootstrap.min.css';
 import { useState } from 'react';
-import './postsPage.css';
+import '../css/postsPage.css';
 import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
 
