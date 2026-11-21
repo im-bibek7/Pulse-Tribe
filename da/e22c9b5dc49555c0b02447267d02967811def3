@@ -1,0 +1,43 @@
+Pulse-Tribe-Backend/app/controllers/comments_controller.rb
+  h_978e7c36fb68d9 4-7,9-10
+  h_978e7c36fb68d9 8,11,38
+Pulse-Tribe-Frontend/src/mainPages/authenticatedLayout.jsx
+  s_5e8826b8434c54::t_e6ad97d619f065 4
+Pulse-Tribe-Frontend/src/main.jsx
+  s_5e8826b8434c54::t_e6ad97d619f065 5
+Pulse-Tribe-Frontend/src/landingPages/registrationPage.jsx
+  s_5e8826b8434c54::t_e6ad97d619f065 2
+Pulse-Tribe-Frontend/src/landingPages/loginPage.jsx
+  s_5e8826b8434c54::t_e6ad97d619f065 1
+Pulse-Tribe-Frontend/src/mainPages/postsPage.jsx
+  s_5e8826b8434c54::t_e6ad97d619f065 3
+Pulse-Tribe-Frontend/src/landingPages/forgotPasswordPage.jsx
+  s_5e8826b8434c54::t_e6ad97d619f065 3
+Pulse-Tribe-Frontend/src/mainPages/viewPosts.jsx
+  s_5e8826b8434c54::t_e6ad97d619f065 4
+Pulse-Tribe-Frontend/src/App.jsx
+  s_5e8826b8434c54::t_e6ad97d619f065 5
+Pulse-Tribe-Frontend/src/mainPages/homePage.jsx
+  s_5e8826b8434c54::t_e6ad97d619f065 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "dae22c9b5dc49555c0b02447267d02967811def3",
+  "prompts": {},
+  "humans": {
+    "h_978e7c36fb68d9": {
+      "author": "Bibek Modak <bibek.modak@coupa.com>"
+    }
+  },
+  "sessions": {
+    "s_5e8826b8434c54": {
+      "agent_id": {
+        "tool": "github-copilot",
+        "id": "ea446199-04eb-4647-b958-554ea3a21c6c",
+        "model": "copilot/gpt-5.6-luna"
+      },
+      "human_author": "Bibek Modak <bibek.modak@coupa.com>"
+    }
+  }
+}
