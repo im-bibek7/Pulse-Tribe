@@ -18,31 +18,72 @@ function getCommentList(data) {
 }
 
 function ViewPosts({ user, onUnauthenticated }) {
-  const [posts, setPosts] = useState([]);
-  const [commentsByPost, setCommentsByPost] = useState({});
-  const [commentDrafts, setCommentDrafts] = useState({});
-  const [commentErrors, setCommentErrors] = useState({});
-  const [submittingPostId, setSubmittingPostId] = useState(null);
-  const [deletingCommentId, setDeletingCommentId] = useState(null);
-  const [likedPosts, setLikedPosts] = useState({});
-  const [isLoading, setIsLoading] = useState(true);
-  const [errorMessage, setErrorMessage] = useState('');
+  const [state, setState] = useState({
+    posts: [],
+    commentsByPost: {},
+    commentDrafts: {},
+    commentErrors: {},
+    submittingPostId: null,
+    deletingCommentId: null,
+    likedPosts: {},
+    likeCounts: {},
+    commentLikeCounts: {},
+    likeErrors: {},
+    likingPostId: null,
+    isLoading: true,
+    errorMessage: '',
+  });
+
+  const updateState = (key, value) => {
+    setState((current) => ({
+      ...current,
+      [key]: typeof value === 'function' ? value(current[key]) : value,
+    }));
+  };
+
+  const {
+    posts,
+    commentsByPost,
+    commentDrafts,
+    commentErrors,
+    submittingPostId,
+    deletingCommentId,
+    likedPosts,
+    likeCounts,
+    commentLikeCounts,
+    likeErrors,
+    likingPostId,
+    isLoading,
+    errorMessage,
+  } = state;
   const navigate = useNavigate();
 
   useEffect(() => {
     async function loadPosts() {
       try {
-        const response = await axios.get('/v1/posts');
-        setPosts(getPostList(response.data));
+        const [response, postLikesResponse, commentLikesResponse] = await Promise.all([
+          axios.get('/v1/posts'),
+          axios.get('/v1/likes/posts'),
+          axios.get('/v1/likes/comments'),
+        ]);
+        const loadedPosts = getPostList(response.data);
+        updateState('posts', loadedPosts);
+        updateState('likeCounts', postLikesResponse.data.likes_count || {});
+        updateState('likedPosts',
+          Object.fromEntries(
+            (postLikesResponse.data.liked_post_ids || []).map((postId) => [postId, true])
+          )
+        );
+        updateState('commentLikeCounts', commentLikesResponse.data);
       } catch (error) {
         if (error.response?.status === 401) {
           onUnauthenticated();
           return;
         }
         console.error('Unable to load posts:', error);
-        setErrorMessage(error.response?.data?.message || 'We could not load the posts right now.');
+        updateState('errorMessage', error.response?.data?.message || 'We could not load the posts right now.');
       } finally {
-        setIsLoading(false);
+        updateState('isLoading', false);
       }
     }
 
@@ -50,11 +91,11 @@ function ViewPosts({ user, onUnauthenticated }) {
   }, [onUnauthenticated]);
 
   async function Comments(postId,show=false) {
-    setCommentsByPost((current) => ({ ...current, [postId]: { loading: true, comments: [] } }))
+    updateState('commentsByPost', (current) => ({ ...current, [postId]: { loading: true, comments: [] } }))
     if (show) {      
       try {
       const response = await axios.get(`/v1/posts/${postId}/comments`);
-      setCommentsByPost((current) => ({
+      updateState('commentsByPost', (current) => ({
         ...current,
         [postId]: { loading: false, comments: getCommentList(response.data) },
       }));
@@ -63,10 +104,10 @@ function ViewPosts({ user, onUnauthenticated }) {
         onUnauthenticated();
         return;
       }
-      setCommentErrors((current) => ({ ...current, [postId]: 'Unable to load comments.' }));
+      updateState('commentErrors', (current) => ({ ...current, [postId]: 'Unable to load comments.' }));
     }
     }
-    else setCommentsByPost((current) => ({ ...current, [postId]: undefined }));
+    else updateState('commentsByPost', (current) => ({ ...current, [postId]: undefined }));
 
   }
 
@@ -75,40 +116,40 @@ function ViewPosts({ user, onUnauthenticated }) {
     const content = commentDrafts[postId]?.trim();
     if (!content) return;
 
-    setSubmittingPostId(postId);
-    setCommentErrors((current) => ({ ...current, [postId]: '' }));
+    updateState('submittingPostId', postId);
+    updateState('commentErrors', (current) => ({ ...current, [postId]: '' }));
     try {
       const response = await axios.post('/v1/comments', {
         comment: { content, user_id: user.id, post_id: postId },
       });
-      setCommentsByPost((current) => ({
+      updateState('commentsByPost', (current) => ({
         ...current,
         [postId]: {
           loading: false,
           comments: [...(current[postId]?.comments || []), response.data],
         },
       }));
-      setCommentDrafts((current) => ({ ...current, [postId]: '' }));
+      updateState('commentDrafts', (current) => ({ ...current, [postId]: '' }));
     } catch (error) {
       if (error.response?.status === 401) {
         onUnauthenticated();
         return;
       }
-      setCommentErrors((current) => ({
+      updateState('commentErrors', (current) => ({
         ...current,
         [postId]: error.response?.data?.errors?.join(', ') || 'Unable to save comment.',
       }));
     } finally {
-      setSubmittingPostId(null);
+      updateState('submittingPostId', null);
     }
   }
 
   async function deleteComment(postId, commentId) {
-    setDeletingCommentId(commentId);
-    setCommentErrors((current) => ({ ...current, [postId]: '' }));
+    updateState('deletingCommentId', commentId);
+    updateState('commentErrors', (current) => ({ ...current, [postId]: '' }));
     try {
       await axios.delete(`/v1/comments/${commentId}`);
-      setCommentsByPost((current) => ({
+      updateState('commentsByPost', (current) => ({
         ...current,
         [postId]: {
           ...current[postId],
@@ -120,17 +161,41 @@ function ViewPosts({ user, onUnauthenticated }) {
         onUnauthenticated();
         return;
       }
-      setCommentErrors((current) => ({
+      updateState('commentErrors', (current) => ({
         ...current,
         [postId]: error.response?.data?.error || 'Unable to delete comment.',
       }));
     } finally {
-      setDeletingCommentId(null);
+      updateState('deletingCommentId', null);
     }
   }
 
-  function toggleLike(postId) {
-    setLikedPosts((current) => ({ ...current, [postId]: !current[postId] }));
+  async function toggleLike(postId) {
+    if (likedPosts[postId] || likingPostId === postId) return;
+
+    updateState('likingPostId', postId);
+    updateState('likeErrors', (current) => ({ ...current, [postId]: '' }));
+    try {
+      const response = await axios.post(`/v1/posts/${postId}/likes`);
+      updateState('likedPosts', (current) => ({ ...current, [postId]: true }));
+      if (response.status === 201) {
+        updateState('likeCounts', (current) => ({
+          ...current,
+          [postId]: (current[postId] ?? 0) + 1,
+        }));
+      }
+    } catch (error) {
+      if (error.response?.status === 401) {
+        onUnauthenticated();
+        return;
+      }
+      updateState('likeErrors', (current) => ({
+        ...current,
+        [postId]: error.response?.data?.errors?.join(', ') || 'Unable to like this post.',
+      }));
+    } finally {
+      updateState('likingPostId', null);
+    }
   }
 
   return (
@@ -168,7 +233,7 @@ function ViewPosts({ user, onUnauthenticated }) {
               const postId = post.id ?? post._id ?? index;
               const author = post.user?.name || 'Community member';
               const isLiked = likedPosts[postId];
-              const likeCount = (post.likes_count || 0) + (isLiked ? 1 : 0);
+              const likeCount = likeCounts[postId] ?? post.likes_count ?? 0;
 
               return (
                 <article className="post-item" key={postId}>
@@ -199,6 +264,7 @@ function ViewPosts({ user, onUnauthenticated }) {
                         type="button"
                         aria-label={isLiked ? 'Unlike post' : 'Like post'}
                         aria-pressed={Boolean(isLiked)}
+                        disabled={likingPostId === postId}
                         onClick={() => toggleLike(postId)}
                       >
                         <span aria-hidden="true">{isLiked ? '♥' : '♡'}</span>
@@ -212,6 +278,7 @@ function ViewPosts({ user, onUnauthenticated }) {
                         <span aria-hidden="true">◯</span>
                       </button>
                       <span className="post-like-count">{likeCount} {likeCount === 1 ? 'like' : 'likes'}</span>
+                      {likeErrors[postId] && <span className="comments-error">{likeErrors[postId]}</span>}
                     </div>
                     <section className="comments-section" aria-labelledby={`comments-${postId}`}>
                       <div className="comments-heading">
@@ -233,6 +300,9 @@ function ViewPosts({ user, onUnauthenticated }) {
                         <div className="comment-item" key={comment.id}>
                           <strong>{comment.user?.name || 'You'}</strong>
                           <p>{comment.content}</p>
+                          <span className="post-like-count">
+                            {commentLikeCounts[comment.id] ?? 0} likes
+                          </span>
                           {String(comment.user?.id) === String(user.id) && (
                             <button
                               className="comment-delete-button"

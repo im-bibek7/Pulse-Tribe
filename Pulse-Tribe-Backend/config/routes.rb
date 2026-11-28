@@ -9,13 +9,22 @@ Rails.application.routes.draw do
               post :register, to: "user#create"
               post :login, to: "sessions#create"
           end
-      resources :post
-      end
+        resources :post
+        end
 
-      resources :posts do
-        resources :comments
+        get "likes/posts", to: "likes#show_post_likes"
+        get "likes/comments", to: "likes#show_comment_likes"
+
+        resources :posts do
+          post "likes", to: "likes#create_post_like", as: :create_post_like
+
+        resources :comments do 
+          post "likes", to: "likes#create_comment_like", as: :create_comment_like
+        end
       end
 
       resources :comments
+
+      
   end
 end
