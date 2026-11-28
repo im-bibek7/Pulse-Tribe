@@ -1,0 +1,63 @@
+Pulse-Tribe-Backend/config/routes.rb
+  s_5e8826b8434c54::t_3407faf4206b0c 15-16
+  s_5e8826b8434c54::t_28945715d1baab 19,22
+  h_978e7c36fb68d9 20-21,23,27-28
+  s_5e8826b8434c54::t_244fa483a321df 12-14
+  s_5e8826b8434c54::t_631602aef5895b 18
+Pulse-Tribe-Backend/app/models/post.rb
+  h_978e7c36fb68d9 4-5
+Pulse-Tribe-Frontend/src/mainPages/viewPosts.jsx
+  s_5e8826b8434c54::t_b92cd464fe69d5 179,181,183-186,193-195,281
+  s_5e8826b8434c54::t_0427ee51d2a498 69,236
+  s_5e8826b8434c54::t_dc5f005c4ef2e9 64-68,303-305
+  s_5e8826b8434c54::t_10d0912fc909aa 73-76
+  s_5e8826b8434c54::t_c851383ff6364b 173-175,178,187-191,196,198,267
+  s_5e8826b8434c54::t_3b4339deab8dae 21-58,70-72,77,84,86,94,98,107,110,119-120,125,132,138,143,148-149,152,164,169,176-177,180,182,192,197
+Pulse-Tribe-Backend/app/models/like.rb
+  s_5e8826b8434c54::t_f074f0a59036eb 6-8
+  s_5e8826b8434c54::t_28945715d1baab 3-5,9-16
+  h_978e7c36fb68d9 1-2,17
+Pulse-Tribe-Backend/db/migrate/20261123160000_add_comment_reference_to_likes.rb
+  s_5e8826b8434c54::t_28945715d1baab 1-4,7-8
+  s_5e8826b8434c54::t_f074f0a59036eb 5-6
+Pulse-Tribe-Backend/app/controllers/likes_controller.rb
+  h_978e7c36fb68d9 1-2,7-8,10,38-40
+  s_5e8826b8434c54::t_57c85114add1f6 33-37
+  s_5e8826b8434c54::t_28945715d1baab 3,9,11-14,17-20,22-27
+  s_5e8826b8434c54::t_10d0912fc909aa 5-6
+  s_5e8826b8434c54::t_b92cd464fe69d5 21,28-32
+  s_5e8826b8434c54::t_3407faf4206b0c 4,15-16
+Pulse-Tribe-Backend/db/schema.rb
+  h_978e7c36fb68d9 13,52-62,97-99
+Pulse-Tribe-Backend/app/models/comment.rb
+  h_978e7c36fb68d9 4
+Pulse-Tribe-Backend/db/migrate/20261123142251_create_likes.rb
+  h_978e7c36fb68d9 1-10
+Pulse-Tribe-Backend/test/controllers/likes_controller_test.rb
+  h_978e7c36fb68d9 1-7
+Pulse-Tribe-Backend/test/fixtures/likes.yml
+  h_978e7c36fb68d9 1-9
+Pulse-Tribe-Backend/test/models/like_test.rb
+  h_978e7c36fb68d9 1-7
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "2a7bf8bf66d67db0d62ae3b44f2d22229195416c",
+  "prompts": {},
+  "humans": {
+    "h_978e7c36fb68d9": {
+      "author": "Bibek Modak <bibek.modak@coupa.com>"
+    }
+  },
+  "sessions": {
+    "s_5e8826b8434c54": {
+      "agent_id": {
+        "tool": "github-copilot",
+        "id": "ea446199-04eb-4647-b958-554ea3a21c6c",
+        "model": "copilot/gpt-5.6-luna"
+      },
+      "human_author": "Bibek Modak <bibek.modak@coupa.com>"
+    }
+  }
+}
