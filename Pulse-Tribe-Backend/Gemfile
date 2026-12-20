@@ -47,4 +47,14 @@ group :development, :test do
 
   # Omakase Ruby styling [https://github.com/rails/rubocop-rails-omakase/]
   gem "rubocop-rails-omakase", require: false
+
+  gem "rspec-rails"
+
+  gem "factory_bot_rails" # Test data factories
+
+  gem "faker"             # Realistic fake data
+
+  gem "shoulda-matchers"  # One-liner validation & association specs
+
+  gem "webmock"           # Stub external HTTP requests
 end

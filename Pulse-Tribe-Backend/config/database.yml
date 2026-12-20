@@ -20,6 +20,10 @@ default: &default
 development:
   <<: *default
   database: pulse_tribe_development
+  cable:
+    <<: *default
+    database: pulse_tribe_development_cable
+    migrations_paths: db/cable_migrate
 
 # Warning: The database defined as "test" will be erased and
 # re-generated from your development database when you run "rake".

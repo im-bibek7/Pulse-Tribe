@@ -9,6 +9,7 @@ import HomePage from './mainPages/homePage.jsx'
 import RegistrationPage from './landingPages/registrationPage.jsx'
 import PostsPage from './mainPages/postsPage.jsx'
 import ViewPosts from './mainPages/viewPosts.jsx'
+import PostDetail from './mainPages/postDetail.jsx'
 import AuthenticatedLayout from './mainPages/authenticatedLayout.jsx'
 
 function AppRoutes() {
@@ -69,6 +70,7 @@ function AppRoutes() {
       <Route path="/home" element={authenticated ? <HomePage user={session.user} onLoggedOut={onUnauthenticated} /> : <Navigate to="/login" replace />} />
       <Route path="/post" element={authenticated ? <PostsPage onUnauthenticated={onUnauthenticated} /> : <Navigate to="/login" replace />} />
       <Route path="/posts" element={authenticated ? <ViewPosts user={session.user} onUnauthenticated={onUnauthenticated} /> : <Navigate to="/login" replace />} />
+      <Route path="/posts/:id" element={authenticated ? <PostDetail onUnauthenticated={onUnauthenticated} /> : <Navigate to="/login" replace />} />
       <Route path="*" element={<Navigate to={authenticated ? '/home' : '/login'} replace />} />
     </Routes>
   )

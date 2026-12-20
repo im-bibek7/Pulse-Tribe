@@ -1,4 +1,4 @@
-require "test_helper"
+require_relative "../test_helper"
 
 class UserTest < ActiveSupport::TestCase
   test "downcases and strips email" do

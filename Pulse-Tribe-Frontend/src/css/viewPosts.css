@@ -200,6 +200,12 @@
   line-height: 1;
 }
 
+.post-action-icon {
+  width: 17px;
+  height: 17px;
+  object-fit: contain;
+}
+
 .post-action:hover {
   background: #eef4f3;
 }

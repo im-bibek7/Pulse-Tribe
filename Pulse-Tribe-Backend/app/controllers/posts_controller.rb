@@ -9,6 +9,15 @@ class PostsController < ApplicationController
             render json: posts, status: :ok
     end
 
+    def show
+        post = Post.with_attached_image.includes(:user).find(params[:id])
+        render json: post.as_json(include: { user: { only: %i[id name] } }).merge(
+            "image_url" => post.image.attached? ? rails_blob_url(post.image) : nil
+        ), status: :ok
+    rescue ActiveRecord::RecordNotFound
+        render json: { error: "Post not found" }, status: :not_found
+    end
+
     def create
         post = Current.user.posts.build(post_params)
         if post.save

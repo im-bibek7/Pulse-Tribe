@@ -1,7 +1,7 @@
 class SessionsController < ApplicationController
   allow_unauthenticated_access only: %i[ new create ]
-  rate_limit to: 10, within: 3.minutes, only: :create,
-    with: -> { render json: { error: "Try again later." }, status: :too_many_requests }
+  rate_limit to: 5, within: 3.minutes, only: :create,
+    with: -> { render json: { error: "Try again at #{(Time.now() + 3.minutes).strftime("%H:%M")} IST" }, status: :too_many_requests }
 
   def new
   end

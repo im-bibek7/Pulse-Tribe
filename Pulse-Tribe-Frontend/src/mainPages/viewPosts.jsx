@@ -2,6 +2,7 @@ import axios from 'axios';
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import '../css/viewPosts.css';
+import commentIcon from '../assets/comment-icon.png';
 
 function getPostList(data) {
   if (Array.isArray(data)) return data;
@@ -275,7 +276,7 @@ function ViewPosts({ user, onUnauthenticated }) {
                         aria-label="Show comments"
                         onClick={() => Comments(postId, !commentsByPost[postId])}
                       >
-                        <span aria-hidden="true">◯</span>
+                        <img src={commentIcon} alt="" aria-hidden="true" className="post-action-icon" />
                       </button>
                       <span className="post-like-count">{likeCount} {likeCount === 1 ? 'like' : 'likes'}</span>
                       {likeErrors[postId] && <span className="comments-error">{likeErrors[postId]}</span>}
@@ -296,8 +297,8 @@ function ViewPosts({ user, onUnauthenticated }) {
                         </button>
                       )}
                       {commentsByPost[postId]?.loading && <p className="comments-status">Loading comments...</p>}
-                      {commentsByPost[postId]?.comments.map((comment) => (
-                        <div className="comment-item" key={comment.id}>
+                      {commentsByPost[postId]?.comments.map((comment, index) => (
+                        <div className="comment-item" key={comment.id ?? `${postId}-comment-${index}`}>
                           <strong>{comment.user?.name || 'You'}</strong>
                           <p>{comment.content}</p>
                           <span className="post-like-count">
@@ -320,7 +321,7 @@ function ViewPosts({ user, onUnauthenticated }) {
                         <input
                           aria-label={`Comment on ${post.title || 'post'}`}
                           value={commentDrafts[postId] || ''}
-                          onChange={(event) => setCommentDrafts((current) => ({ ...current, [postId]: event.target.value }))}
+                          onChange={(event) => updateState('commentDrafts', (current) => ({ ...current, [postId]: event.target.value }))}
                           placeholder="Add a comment..."
                         />
                         <button type="submit" disabled={submittingPostId === postId || !commentDrafts[postId]?.trim()}>

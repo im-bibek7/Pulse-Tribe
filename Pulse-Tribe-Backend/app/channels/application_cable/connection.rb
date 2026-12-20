@@ -1,16 +1,20 @@
 module ApplicationCable
   class Connection < ActionCable::Connection::Base
     identified_by :current_user
-
     def connect
-      set_current_user || reject_unauthorized_connection
+      self.current_user = find_verified_user
     end
 
     private
-      def set_current_user
-        if session = Session.find_by(id: cookies.signed[:session_id])
-          self.current_user = session.user
-        end
+
+    def find_verified_user
+      # Example using session/cookie auth; adapt to your auth flow
+      if (user_id = cookies.signed[:user_id])
+        Current.user || reject_unauthorized_connection
+      else
+        reject_unauthorized_connection
       end
+    end
+
   end
 end
