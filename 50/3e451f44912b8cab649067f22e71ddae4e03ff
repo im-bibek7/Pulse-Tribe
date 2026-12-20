@@ -1,0 +1,35 @@
+Pulse-Tribe-Frontend/src/css/viewPosts.css
+  s_418b57c2cf82b6::t_599f02dbcf3293 225-226,232-235,239-241,251-254,259,264,269,278-282,285-299,302-308,310-327,331,334,340-343,352-354,360-363,367-370
+  s_418b57c2cf82b6::t_1ff9c676544a9b 371
+Pulse-Tribe-Frontend/src/mainPages/viewPosts.jsx
+  s_418b57c2cf82b6::t_0c6dfcd8ddd060 289
+  s_418b57c2cf82b6::t_515f3c2f85e9f3 293-314
+  s_418b57c2cf82b6::t_53432e643853e7 286
+  s_418b57c2cf82b6::t_555bfe6e66e4d5 257
+  s_418b57c2cf82b6::t_88082157925c2b 72
+  s_418b57c2cf82b6::t_556b60d2f6fbdc 258
+  s_418b57c2cf82b6::t_984e6e45fef6af 285
+  h_978e7c36fb68d9 259
+  s_418b57c2cf82b6::t_eb9ccf64b5dbdc 78
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "503e451f44912b8cab649067f22e71ddae4e03ff",
+  "prompts": {},
+  "humans": {
+    "h_978e7c36fb68d9": {
+      "author": "Bibek Modak <bibek.modak@coupa.com>"
+    }
+  },
+  "sessions": {
+    "s_418b57c2cf82b6": {
+      "agent_id": {
+        "tool": "github-copilot-jetbrains",
+        "id": "1797763554594",
+        "model": "unknown"
+      },
+      "human_author": "Bibek Modak <bibek.modak@coupa.com>"
+    }
+  }
+}
