@@ -69,13 +69,13 @@ function ViewPosts({ user, onUnauthenticated }) {
         ]);
         const loadedPosts = getPostList(response.data);
         updateState('posts', loadedPosts);
-        updateState('likeCounts', postLikesResponse.data.likes_count || {});
+        updateState('likeCounts', postLikesResponse.data.likes_count || null);
         updateState('likedPosts',
           Object.fromEntries(
             (postLikesResponse.data.liked_post_ids || []).map((postId) => [postId, true])
           )
         );
-        updateState('commentLikeCounts', commentLikesResponse.data);
+        updateState('commentLikeCounts', commentLikesResponse.data || null);
       } catch (error) {
         if (error.response?.status === 401) {
           onUnauthenticated();
@@ -254,9 +254,9 @@ function ViewPosts({ user, onUnauthenticated }) {
                       </div>
                       <button className="post-more-button" type="button" aria-label="More post options">•••</button>
                     </header>
-                    <h3>{post.title || 'Untitled post'}</h3>
-                    {post.image_url && (
-                      <img className="post-image" src={post.image_url} alt={post.title || 'Post attachment'} />
+                    <h3>{!post.image_url && (post.title || 'Untitled post')}</h3>
+                    { post.image_url && (
+                      <img className="post-image" src={post.image_url} alt={post.title || 'Post attachment'} title={post.title || "Image"} />
                     )}
                     <p>{post.content}</p>
                     <div className="post-actions" aria-label="Post actions">
@@ -282,38 +282,36 @@ function ViewPosts({ user, onUnauthenticated }) {
                       {likeErrors[postId] && <span className="comments-error">{likeErrors[postId]}</span>}
                     </div>
                     <section className="comments-section" aria-labelledby={`comments-${postId}`}>
-                      <div className="comments-heading">
+
+                      {commentsByPost[postId] &&  (<div className="comments-heading">
                         <h4 id={`comments-${postId}`}>Comments</h4>
                         {commentsByPost[postId]?.comments && <span>{commentsByPost[postId].comments.length}</span>}
-                      </div>
-                      {!commentsByPost[postId] && (
-                        <button className="comments-load-button" type="button" onClick={() => Comments(postId,true)}>
-                          Show comments
-                        </button>
-                      )}
-                       {commentsByPost[postId] && (
-                        <button className="comments-load-button" type="button" onClick={() => Comments(postId,false)}>
-                          Hide comments
-                        </button>
-                      )}
+                      </div>)}
                       {commentsByPost[postId]?.loading && <p className="comments-status">Loading comments...</p>}
                       {commentsByPost[postId]?.comments.map((comment, index) => (
                         <div className="comment-item" key={comment.id ?? `${postId}-comment-${index}`}>
-                          <strong>{comment.user?.name || 'You'}</strong>
-                          <p>{comment.content}</p>
-                          <span className="post-like-count">
-                            {commentLikeCounts[comment.id] ?? 0} likes
-                          </span>
-                          {String(comment.user?.id) === String(user.id) && (
-                            <button
-                              className="comment-delete-button"
-                              type="button"
-                              onClick={() => deleteComment(postId, comment.id)}
-                              disabled={deletingCommentId === comment.id}
-                            >
-                              {deletingCommentId === comment.id ? 'Deleting...' : 'Delete'}
-                            </button>
-                          )}
+                          <div className="comment-avatar" aria-hidden="true">
+                            {(comment.user?.name || 'You').charAt(0).toUpperCase()}
+                          </div>
+                          <div className="comment-body">
+                            <p className="comment-text">
+                              <strong>{comment.user?.name || 'You'}</strong>{' '}
+                              {comment.content}
+                            </p>
+                            <div className="comment-meta">
+                              <span>{commentLikeCounts[comment.id] ?? 0} likes</span>
+                              {String(comment.user?.id) === String(user.id) && (
+                                <button
+                                  className="comment-delete-button"
+                                  type="button"
+                                  onClick={() => deleteComment(postId, comment.id)}
+                                  disabled={deletingCommentId === comment.id}
+                                >
+                                  {deletingCommentId === comment.id ? 'Deleting...' : 'Delete'}
+                                </button>
+                              )}
+                            </div>
+                          </div>
                         </div>
                       ))}
                       {commentErrors[postId] && <p className="comments-error">{commentErrors[postId]}</p>}                    
