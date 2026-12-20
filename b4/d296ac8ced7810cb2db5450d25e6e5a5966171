@@ -1,0 +1,120 @@
+Pulse-Tribe-Frontend/src/mainPages/viewPosts.jsx
+  s_e48d9c91f7ab02::t_30b8a18ba632f2 5,279
+  s_418b57c2cf82b6::t_e98b1531983c45 300-301,324
+Pulse-Tribe-Backend/app/controllers/messages_controller.rb
+  s_fab2daaa33d60f::t_4c4f62a17cdd00 2-10
+  s_fab2daaa33d60f::t_566406bd97afd5 1
+  s_fab2daaa33d60f::t_2b19c21c7338d1 11
+Pulse-Tribe-Frontend/src/css/viewPosts.css
+  s_e48d9c91f7ab02::t_f057329679c23c 203-208
+Pulse-Tribe-Backend/config/database.yml
+  s_e48d9c91f7ab02::t_05ad9d24059b9b 23,26
+  h_978e7c36fb68d9 24
+  s_e48d9c91f7ab02::t_83f0c71d54759e 25
+Pulse-Tribe-Frontend/src/main.jsx
+  s_418b57c2cf82b6::t_d4707ed341471d 12,73
+Pulse-Tribe-Backend/app/controllers/posts_controller.rb
+  s_418b57c2cf82b6::t_ab696add39a972 12-20
+Pulse-Tribe-Backend/app/channels/chat_channel.rb
+  h_978e7c36fb68d9 1-9
+Pulse-Tribe-Backend/app/controllers/sessions_controller.rb
+  s_e48d9c91f7ab02::t_d8254b5bbf2b4e 4
+  s_e48d9c91f7ab02::t_3420720e01e66d 3
+Pulse-Tribe-Backend/app/channels/application_cable/connection.rb
+  h_978e7c36fb68d9 18
+  s_fab2daaa33d60f::t_455fed8757c9e5 13
+  s_fab2daaa33d60f::t_b73960c1e952c5 5,9-12,14-15,17
+Pulse-Tribe-Backend/config/cable.yml
+  s_e48d9c91f7ab02::t_02f1c0c74f78e3 6-13
+Pulse-Tribe-Backend/config/environments/development.rb
+  s_fab2daaa33d60f::t_62b89c600cc255 67-70
+  s_fab2daaa33d60f::t_aa2631b47b8f70 66
+Pulse-Tribe-Backend/app/controllers/comments_controller.rb
+  s_418b57c2cf82b6::t_0f5aa818aaa513 21
+  s_418b57c2cf82b6::t_051326821e32fb 52
+  s_418b57c2cf82b6::t_8bcce4caecfac5 10
+  h_978e7c36fb68d9 33-35,38-47
+Pulse-Tribe-Backend/app/models/message.rb
+  s_fab2daaa33d60f::t_10e15a32c5bbdd 3-9
+  s_fab2daaa33d60f::t_b108ae487a4112 1-2
+  s_fab2daaa33d60f::t_7028221441c888 10
+Pulse-Tribe-Frontend/src/mainPages/postDetail.jsx
+  s_418b57c2cf82b6::t_4e96e3199104ac 1-90
+.idea/.gitignore
+  h_978e7c36fb68d9 1-12
+Pulse-Tribe-Backend/Gemfile
+  h_978e7c36fb68d9 50-59
+Pulse-Tribe-Backend/Gemfile.lock
+  h_978e7c36fb68d9 78-79,97-99,105,113-119,133,220,277-294,328-329,368-371,396-397,403,405,411
+Pulse-Tribe-Backend/app/channels/application_cable/channel.rb
+  h_978e7c36fb68d9 1-4
+Pulse-Tribe-Backend/app/controllers/user_controller.rb
+  h_978e7c36fb68d9 4
+Pulse-Tribe-Backend/app/models/user.rb
+  h_978e7c36fb68d9 4,6,9
+Pulse-Tribe-Backend/config/routes.rb
+  h_978e7c36fb68d9 2
+Pulse-Tribe-Backend/db/migrate/20261202185503_create_messages.rb
+  h_978e7c36fb68d9 1-9
+Pulse-Tribe-Backend/db/schema.rb
+  h_978e7c36fb68d9 13,63-69,107
+Pulse-Tribe-Backend/spec/channels/chat_channel_spec.rb
+  h_978e7c36fb68d9 1-5
+Pulse-Tribe-Backend/spec/factories/messages.rb
+  h_978e7c36fb68d9 1-5
+Pulse-Tribe-Backend/spec/factories/users.rb
+  h_978e7c36fb68d9 1-5
+Pulse-Tribe-Backend/spec/models/message_spec.rb
+  h_978e7c36fb68d9 1-5
+Pulse-Tribe-Backend/spec/models/user_spec.rb
+  h_978e7c36fb68d9 1-10
+Pulse-Tribe-Backend/spec/rails_helper.rb
+  h_978e7c36fb68d9 1-72
+Pulse-Tribe-Backend/spec/requests/messages_spec.rb
+  h_978e7c36fb68d9 1-7
+Pulse-Tribe-Backend/spec/spec_helper.rb
+  h_978e7c36fb68d9 1-94
+Pulse-Tribe-Backend/test/models/user_test.rb
+  h_978e7c36fb68d9 1
+Pulse-Tribe-Frontend/package-lock.json
+  h_978e7c36fb68d9 11,370-375
+Pulse-Tribe-Frontend/package.json
+  h_978e7c36fb68d9 13
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b4d296ac8ced7810cb2db5450d25e6e5a5966171",
+  "prompts": {},
+  "humans": {
+    "h_978e7c36fb68d9": {
+      "author": "Bibek Modak <bibek.modak@coupa.com>"
+    }
+  },
+  "sessions": {
+    "s_418b57c2cf82b6": {
+      "agent_id": {
+        "tool": "github-copilot-jetbrains",
+        "id": "1797763554594",
+        "model": "unknown"
+      },
+      "human_author": "Bibek Modak <bibek.modak@coupa.com>"
+    },
+    "s_e48d9c91f7ab02": {
+      "agent_id": {
+        "tool": "github-copilot-jetbrains",
+        "id": "1797169713477",
+        "model": "unknown"
+      },
+      "human_author": "Bibek Modak <bibek.modak@coupa.com>"
+    },
+    "s_fab2daaa33d60f": {
+      "agent_id": {
+        "tool": "github-copilot-jetbrains",
+        "id": "1796928776480",
+        "model": "unknown"
+      },
+      "human_author": "Bibek Modak <bibek.modak@coupa.com>"
+    }
+  }
+}
