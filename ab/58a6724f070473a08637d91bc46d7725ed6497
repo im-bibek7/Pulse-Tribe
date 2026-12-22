@@ -1,0 +1,35 @@
+Pulse-Tribe-Backend/app/models/comment.rb
+  s_69317034615f35::t_32572cac11c8ba 4
+Pulse-Tribe-Backend/app/models/post.rb
+  s_69317034615f35::t_21df1ebdf38706 5
+Pulse-Tribe-Backend/app/models/like.rb
+  s_69317034615f35::t_5825dead3ef5b2 13
+  s_69317034615f35::t_4811f0c0758e76 12
+  s_69317034615f35::t_e0cd2f406e0465 5
+  s_69317034615f35::t_5895dc64e77f23 3
+Pulse-Tribe-Backend/app/controllers/likes_controller.rb
+  s_69317034615f35::t_2916d90c0454f9 10
+  s_69317034615f35::t_ae11a0e6f1ae06 15
+  s_69317034615f35::t_97786b703a1f7f 4-5
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ab58a6724f070473a08637d91bc46d7725ed6497",
+  "prompts": {},
+  "humans": {
+    "h_978e7c36fb68d9": {
+      "author": "Bibek Modak <bibek.modak@coupa.com>"
+    }
+  },
+  "sessions": {
+    "s_69317034615f35": {
+      "agent_id": {
+        "tool": "github-copilot-jetbrains",
+        "id": "1797964823638",
+        "model": "unknown"
+      },
+      "human_author": "Bibek Modak <bibek.modak@coupa.com>"
+    }
+  }
+}
