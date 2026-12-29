@@ -1,0 +1,28 @@
+Pulse-Tribe-Backend/db/migrate/20261223120000_make_likes_polymorphic.rb
+  s_69317034615f35::t_57814831a13e42 11-12,26-34,38-44,48-54
+  s_69317034615f35::t_ff9eb7baedb4bf 35-37
+  s_69317034615f35::t_3f368687c4d4af 1-10,13-25,45-47,55-90
+Pulse-Tribe-Backend/app/controllers/likes_controller.rb
+  h_978e7c36fb68d9 3-4,9,14,19-20
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "8312f848479853fecbe326c280c1cba9b713202b",
+  "prompts": {},
+  "humans": {
+    "h_978e7c36fb68d9": {
+      "author": "Bibek Modak <bibek.modak@coupa.com>"
+    }
+  },
+  "sessions": {
+    "s_69317034615f35": {
+      "agent_id": {
+        "tool": "github-copilot-jetbrains",
+        "id": "1797964823638",
+        "model": "unknown"
+      },
+      "human_author": "Bibek Modak <bibek.modak@coupa.com>"
+    }
+  }
+}
